@@ -110,14 +110,14 @@
             <span>+91 93155 94429</span>
           </a>
 
-          <a href="#counselling-cta" class="bg-customOrange hover:bg-customHoverOrange whitespace-nowrap text-white font-bold cursor-pointer rounded-md px-4 py-2 text-text14 shadow-sm transition">
+          <button type="button" onclick="openApplyModal()" class="bg-customOrange hover:bg-customHoverOrange whitespace-nowrap text-white font-bold cursor-pointer rounded-md px-4 py-2 text-text14 shadow-sm transition">
             Apply Now
-          </a>
+          </button>
         </nav>
       </div>
     </header>
 
-    <!-- 3. HERO BANNER SLIDER -->
+    <!-- 3. HERO BANNER SLIDER WITH TOP-RIGHT PERSISTENT FORM OVERLAY -->
     <section class="relative w-full bg-[#1a1d24] overflow-hidden">
       <div class="relative w-full aspect-[4/3] sm:aspect-[16/7] lg:aspect-[16/5.5] max-h-[540px]">
         <div id="hero-track" class="flex h-full w-full transition-transform duration-700 ease-in-out">
@@ -170,6 +170,43 @@
         <button onclick="moveHero(1)" aria-label="Next slide" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-black/60 hover:bg-customOrange text-white w-9 h-12 flex items-center justify-center rounded-md transition">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"></path></svg>
         </button>
+      </div>
+
+      <!-- Persistent Form on Top-Right of Every Slide (Overlays Banner on Desktop, Stacks Cleanly on Mobile) -->
+      <div class="lg:absolute lg:top-4 xl:top-6 lg:right-14 z-20 px-4 py-5 lg:p-0 bg-[#1a1d24] lg:bg-transparent">
+        <div class="w-full max-w-[350px] mx-auto lg:mx-0 bg-white/95 backdrop-blur-md text-gray-900 rounded-2xl p-4 sm:p-5 shadow-2xl border-t-4 border-customOrange">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-customOrange">Session 2027–2028</span>
+            <span class="text-[11px] font-bold bg-orange-50 text-customOrange px-2 py-0.5 rounded-full">Up to 30% Grant*</span>
+          </div>
+          <h2 class="text-base sm:text-lg font-extrabold text-gray-900 leading-tight">Get Free Admission Guidance</h2>
+          <p class="text-[11px] text-gray-500 mb-3">Compare fees, eligibility &amp; scholarships</p>
+          <form class="lead-track-form space-y-2.5">
+            <input type="text" name="name" placeholder="Full Name *" required autocomplete="name" class="w-full px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-customOrange" />
+            <input type="tel" name="mobile" placeholder="Mobile Number *" required autocomplete="tel" pattern="[0-9+ ]{10,15}" class="w-full px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-customOrange" />
+            <input type="email" name="email" placeholder="Email Address (Optional)" autocomplete="email" class="w-full px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-customOrange" />
+            <select name="program" required class="w-full px-3 py-2 text-xs sm:text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-customOrange">
+              <option value="">Select Program *</option>
+              <option value="MBA">Online MBA (2 Years)</option>
+              <option value="MCA">Online MCA (2 Years)</option>
+              <option value="MSc Data Science">Online M.Sc Data Science (2 Years)</option>
+              <option value="M.Com">Online M.Com (2 Years)</option>
+              <option value="BBA">Online BBA (3 Years)</option>
+              <option value="BCA">Online BCA (3 Years)</option>
+              <option value="BA">Online BA (3 Years)</option>
+              <option value="DBA">Online DBA Diploma (1 Year)</option>
+              <option value="DCA">Online DCA Diploma (1 Year)</option>
+            </select>
+            <input type="hidden" name="utm_source" />
+            <input type="hidden" name="utm_medium" />
+            <input type="hidden" name="utm_campaign" />
+            <input type="hidden" name="utm_term" />
+            <input type="hidden" name="gclid" />
+            <button type="submit" class="w-full bg-customOrange hover:bg-customHoverOrange text-white font-extrabold py-2.5 rounded-lg text-xs sm:text-sm shadow-md transition">
+              Apply Now &rarr;
+            </button>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -286,7 +323,7 @@
                 <h3 class="font-bold text-lg text-gray-900 leading-snug">Master of Business Administration (MBA)</h3>
                 <p class="text-xs text-gray-500 mt-1.5">Duration: 2 Years | 12 Specializations</p>
               </div>
-              <button type="button" onclick="selectProgramAndScroll('MBA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:text-customHoverOrange">
+              <button type="button" onclick="openApplyModal('MBA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:text-customHoverOrange">
                 Get Fee &amp; Brochure &rarr;
               </button>
             </div>
@@ -302,7 +339,7 @@
                 <h3 class="font-bold text-lg text-gray-900 leading-snug">Master of Computer Applications (MCA)</h3>
                 <p class="text-xs text-gray-500 mt-1.5">Duration: 2 Years | 5 Specializations</p>
               </div>
-              <button type="button" onclick="selectProgramAndScroll('MCA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:text-customHoverOrange">
+              <button type="button" onclick="openApplyModal('MCA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:text-customHoverOrange">
                 Get Fee &amp; Brochure &rarr;
               </button>
             </div>
@@ -318,7 +355,7 @@
                 <h3 class="font-bold text-lg text-gray-900 leading-snug">Master of Science (Data Science)</h3>
                 <p class="text-xs text-gray-500 mt-1.5">Duration: 2 Years | 84 Credits</p>
               </div>
-              <button type="button" onclick="selectProgramAndScroll('MSc Data Science')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:text-customHoverOrange">
+              <button type="button" onclick="openApplyModal('MSc Data Science')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:text-customHoverOrange">
                 Get Fee &amp; Brochure &rarr;
               </button>
             </div>
@@ -334,7 +371,7 @@
                 <h3 class="font-bold text-lg text-gray-900 leading-snug">Master of Commerce (M.Com)</h3>
                 <p class="text-xs text-gray-500 mt-1.5">Duration: 2 Years | 84 Credits</p>
               </div>
-              <button type="button" onclick="selectProgramAndScroll('M.Com')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:text-customHoverOrange">
+              <button type="button" onclick="openApplyModal('M.Com')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:text-customHoverOrange">
                 Get Fee &amp; Brochure &rarr;
               </button>
             </div>
@@ -350,7 +387,7 @@
             <div class="p-5">
               <h3 class="font-bold text-lg text-gray-900">Bachelor of Business Administration (BBA)</h3>
               <p class="text-xs text-gray-500 mt-1">Duration: 3 Years | 132 Credits</p>
-              <button type="button" onclick="selectProgramAndScroll('BBA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
+              <button type="button" onclick="openApplyModal('BBA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
             </div>
           </div>
           <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white flex flex-col justify-between">
@@ -360,7 +397,7 @@
             <div class="p-5">
               <h3 class="font-bold text-lg text-gray-900">Bachelor of Computer Applications (BCA)</h3>
               <p class="text-xs text-gray-500 mt-1">Duration: 3 Years | 124 Credits</p>
-              <button type="button" onclick="selectProgramAndScroll('BCA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
+              <button type="button" onclick="openApplyModal('BCA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
             </div>
           </div>
           <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white flex flex-col justify-between">
@@ -370,7 +407,7 @@
             <div class="p-5">
               <h3 class="font-bold text-lg text-gray-900">Bachelor of Arts (BA)</h3>
               <p class="text-xs text-gray-500 mt-1">Duration: 3 Years | 124 Credits</p>
-              <button type="button" onclick="selectProgramAndScroll('BA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
+              <button type="button" onclick="openApplyModal('BA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
             </div>
           </div>
         </div>
@@ -384,7 +421,7 @@
             <div class="p-5">
               <h3 class="font-bold text-lg text-gray-900">Diploma in Business Administration (DBA)</h3>
               <p class="text-xs text-gray-500 mt-1">Duration: 1 Year | 40 Credits</p>
-              <button type="button" onclick="selectProgramAndScroll('DBA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
+              <button type="button" onclick="openApplyModal('DBA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
             </div>
           </div>
           <div class="border border-gray-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition bg-white flex flex-col justify-between">
@@ -394,7 +431,7 @@
             <div class="p-5">
               <h3 class="font-bold text-lg text-gray-900">Diploma in Computer Applications (DCA)</h3>
               <p class="text-xs text-gray-500 mt-1">Duration: 1 Year | 40 Credits</p>
-              <button type="button" onclick="selectProgramAndScroll('DCA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
+              <button type="button" onclick="openApplyModal('DCA')" class="mt-4 inline-flex items-center text-sm font-bold text-customOrange hover:underline">Get Fee &amp; Brochure &rarr;</button>
             </div>
           </div>
         </div>
@@ -562,11 +599,11 @@
           <div class="lg:col-span-6 bg-white text-gray-900 rounded-2xl p-6 sm:p-7 shadow-xl border border-gray-200">
             <h3 class="text-xl font-extrabold text-gray-900 mb-1">Request Free Counselling Callback</h3>
             <p class="text-xs text-gray-500 mb-4">Fill in your details below to connect with an academic advisor.</p>
-            <form id="ctaLeadForm" class="space-y-3">
+            <form class="lead-track-form space-y-3">
               <input type="text" name="name" placeholder="Full Name *" required autocomplete="name" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-customOrange" />
               <input type="tel" name="mobile" placeholder="Mobile Number (10 digits) *" required autocomplete="tel" pattern="[0-9+ ]{10,15}" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-customOrange" />
               <input type="email" name="email" placeholder="Email Address (Optional)" autocomplete="email" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-customOrange" />
-              <select name="program" id="ctaProgramSelect" required class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-customOrange">
+              <select name="program" required class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-customOrange">
                 <option value="">Select Program Interested In *</option>
                 <option value="MBA">Online MBA (2 Years)</option>
                 <option value="MCA">Online MCA (2 Years)</option>
@@ -593,7 +630,7 @@
       </div>
     </section>
 
-    <!-- DISCLAIMER-ONLY FOOTER (Extra bottom padding so fixed bar never covers disclaimer text) -->
+    <!-- DISCLAIMER-ONLY FOOTER -->
     <footer class="bg-[#0b1120] text-gray-400 pt-8 pb-24 px-4 border-t border-gray-800">
       <div class="container mx-auto max-w-5xl text-xs leading-relaxed space-y-3">
         <p>
@@ -605,7 +642,7 @@
         <div class="pt-3 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-gray-500">
           <span>© 2026–2027 Online Admissions Guidance. All rights reserved.</span>
           <div class="flex items-center gap-4">
-            <a href="#counselling-cta" class="hover:text-white">Free Counselling</a>
+            <button type="button" onclick="openApplyModal()" class="hover:text-white">Free Counselling</button>
             <span>|</span>
             <button type="button" onclick="toggleChatWidget(true)" class="hover:text-white">Live Chat</button>
           </div>
@@ -615,8 +652,48 @@
 
   </main>
 
-  <!-- FLOATING CHAT & WHATSAPP ACTION BUTTONS (Positioned cleanly above the fixed bottom bar) -->
-  <div class="fixed bottom-20 right-4 sm:right-6 z-50 flex flex-col items-end gap-3">
+  <!-- POPUP APPLY NOW MODAL FORM -->
+  <div id="applyModalOverlay" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="applyModalHeading">
+    <div class="relative w-full max-w-md bg-white text-gray-900 rounded-2xl p-6 sm:p-7 shadow-2xl border-t-4 border-customOrange animate-[fadeIn_0.2s_ease-out]">
+      <button type="button" onclick="closeApplyModal()" aria-label="Close popup form" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-900 flex items-center justify-center text-xl leading-none transition">
+        &times;
+      </button>
+      <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-orange-50 text-customOrange px-2.5 py-0.5 rounded-full mb-2">
+        Admissions Open • Batch 2026–2027
+      </span>
+      <h3 id="applyModalHeading" class="text-xl font-extrabold text-gray-900 mb-1">Apply Now / Get Free Counselling</h3>
+      <p class="text-xs text-gray-500 mb-4">Share your details to receive brochure, fee structure &amp; scholarship eligibility.</p>
+      <form id="modalLeadForm" class="lead-track-form space-y-3">
+        <input type="text" name="name" id="modalNameInput" placeholder="Full Name *" required autocomplete="name" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-customOrange" />
+        <input type="tel" name="mobile" placeholder="Mobile Number (10 digits) *" required autocomplete="tel" pattern="[0-9+ ]{10,15}" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-customOrange" />
+        <input type="email" name="email" placeholder="Email Address (Optional)" autocomplete="email" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-customOrange" />
+        <select name="program" id="modalProgramSelect" required class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-lg bg-white focus:outline-none focus:border-customOrange">
+          <option value="">Select Program Interested In *</option>
+          <option value="MBA">Online MBA (2 Years)</option>
+          <option value="MCA">Online MCA (2 Years)</option>
+          <option value="MSc Data Science">Online M.Sc Data Science (2 Years)</option>
+          <option value="M.Com">Online M.Com (2 Years)</option>
+          <option value="BBA">Online BBA (3 Years)</option>
+          <option value="BCA">Online BCA (3 Years)</option>
+          <option value="BA">Online BA (3 Years)</option>
+          <option value="DBA">Online DBA Diploma (1 Year)</option>
+          <option value="DCA">Online DCA Diploma (1 Year)</option>
+        </select>
+        <input type="hidden" name="utm_source" />
+        <input type="hidden" name="utm_medium" />
+        <input type="hidden" name="utm_campaign" />
+        <input type="hidden" name="utm_term" />
+        <input type="hidden" name="gclid" />
+        <button type="submit" class="w-full bg-customOrange hover:bg-customHoverOrange text-white font-extrabold py-3 rounded-lg text-sm shadow-md transition">
+          Submit &amp; Get Instant Callback &rarr;
+        </button>
+        <p class="text-[11px] text-center text-gray-500 pt-1">🔒 100% Free Academic Guidance • Instant WhatsApp &amp; Call Support</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING CHAT & WHATSAPP ACTION BUTTONS -->
+  <div class="fixed bottom-20 right-4 sm:right-6 z-40 flex flex-col items-end gap-3">
     <!-- Chat Popup Box -->
     <div id="liveChatBox" class="hidden w-80 sm:w-88 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden mb-1">
       <div class="bg-[#212529] text-white px-4 py-3 flex items-center justify-between">
@@ -670,9 +747,9 @@
         <p class="text-customOrange font-bold text-sm sm:text-base">Apply Before: December 2026</p>
         <p class="text-gray-400 text-xs sm:text-[13px] mt-0.5">Enrolments Open for Batch 2026</p>
       </div>
-      <a href="#counselling-cta" class="bg-customOrange hover:bg-customHoverOrange text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 rounded-lg shadow-md transition whitespace-nowrap flex-shrink-0">
+      <button type="button" onclick="openApplyModal()" class="bg-customOrange hover:bg-customHoverOrange text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 rounded-lg shadow-md transition whitespace-nowrap flex-shrink-0 cursor-pointer">
         Apply Now
-      </a>
+      </button>
     </div>
   </div>
 
@@ -707,43 +784,71 @@
       btn.classList.remove('bg-white', 'text-[#7f8897]', 'font-normal');
     }
 
-    // 3. Pre-select Program & Scroll to CTA Form
-    function selectProgramAndScroll(prog) {
-      const sel = document.getElementById('ctaProgramSelect');
-      if (sel) sel.value = prog;
-      document.getElementById('counselling-cta').scrollIntoView({ behavior: 'smooth' });
+    // 3. Apply Now Popup Modal Controls
+    function openApplyModal(preselectedProgram) {
+      const overlay = document.getElementById('applyModalOverlay');
+      const select = document.getElementById('modalProgramSelect');
+      if (preselectedProgram && select) {
+        select.value = preselectedProgram;
+      }
+      overlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {
+        const nameInp = document.getElementById('modalNameInput');
+        if (nameInp) nameInp.focus();
+      }, 100);
     }
 
-    // 4. Capture UTM & GCLID Parameters
+    function closeApplyModal() {
+      const overlay = document.getElementById('applyModalOverlay');
+      overlay.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('applyModalOverlay').addEventListener('click', function (e) {
+      if (e.target === this) closeApplyModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeApplyModal();
+    });
+
+    // 4. Capture UTM & GCLID Parameters across all forms
     (function () {
       const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid'];
       const params = new URLSearchParams(window.location.search);
-      const form = document.getElementById('ctaLeadForm');
-      if (!form) return;
-      keys.forEach(k => {
-        const val = params.get(k);
-        if (val) {
-          try { sessionStorage.setItem(k, val); } catch (e) {}
-        }
-        let stored = '';
-        try { stored = sessionStorage.getItem(k) || ''; } catch (e) {}
-        const inp = form.querySelector(`input[name="${k}"]`);
-        if (inp) inp.value = val || stored;
+      document.querySelectorAll('.lead-track-form').forEach(form => {
+        keys.forEach(k => {
+          const val = params.get(k);
+          if (val) {
+            try { sessionStorage.setItem(k, val); } catch (e) {}
+          }
+          let stored = '';
+          try { stored = sessionStorage.getItem(k) || ''; } catch (e) {}
+          const inp = form.querySelector(`input[name="${k}"]`);
+          if (inp) {
+            inp.value = val || stored;
+            inp.defaultValue = inp.value;
+          }
+        });
       });
     })();
 
-    // 5. CTA Lead Form WhatsApp Submission
-    document.getElementById('ctaLeadForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const msg =
-        "Hi, I'd like free counselling for LPU Online (Session 2027-2028).\n" +
-        "Name: " + fd.get('name') + "\n" +
-        "Mobile: " + fd.get('mobile') + "\n" +
-        "Email: " + (fd.get('email') || '-') + "\n" +
-        "Program: " + fd.get('program');
-      window.open("https://wa.me/919315594429?text=" + encodeURIComponent(msg), "_blank", "noopener");
-      e.target.reset();
+    // 5. Lead Form WhatsApp Submission Handler (Hero Form, Bottom CTA Form & Modal Form)
+    document.querySelectorAll('.lead-track-form').forEach(form => {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const msg =
+          "Hi, I'd like free counselling for LPU Online (Session 2027-2028).\n" +
+          "Name: " + fd.get('name') + "\n" +
+          "Mobile: " + fd.get('mobile') + "\n" +
+          "Email: " + (fd.get('email') || '-') + "\n" +
+          "Program: " + fd.get('program');
+        window.open("https://wa.me/919315594429?text=" + encodeURIComponent(msg), "_blank", "noopener");
+        e.target.reset();
+        closeApplyModal();
+      });
     });
 
     // 6. Floating Chat Widget Logic
@@ -771,11 +876,11 @@
       appendChatMsg(topic, true);
       setTimeout(() => {
         if (topic.includes('MBA')) {
-          appendChatMsg('<strong>LPU Online MBA</strong> is a 2-year AICTE-approved degree with 12 specializations &amp; LinkedIn Learning access. <a href="#counselling-cta" onclick="selectProgramAndScroll(\'MBA\');toggleChatWidget(false)" class="text-customOrange font-bold underline">Request Fee &amp; Brochure &rarr;</a>', false);
+          appendChatMsg('<strong>LPU Online MBA</strong> is a 2-year AICTE-approved degree with 12 specializations &amp; LinkedIn Learning access. <button type="button" onclick="toggleChatWidget(false);openApplyModal(\'MBA\')" class="text-customOrange font-bold underline">Request Fee &amp; Brochure &rarr;</button>', false);
         } else if (topic.includes('MCA')) {
-          appendChatMsg('<strong>LPU Online MCA (2 Yrs) &amp; BCA (3 Yrs)</strong> offer specializations in AI/ML, Cloud, Cyber Security &amp; Data Science. <a href="#counselling-cta" onclick="selectProgramAndScroll(\'MCA\');toggleChatWidget(false)" class="text-customOrange font-bold underline">Check Eligibility &rarr;</a>', false);
+          appendChatMsg('<strong>LPU Online MCA (2 Yrs) &amp; BCA (3 Yrs)</strong> offer specializations in AI/ML, Cloud, Cyber Security &amp; Data Science. <button type="button" onclick="toggleChatWidget(false);openApplyModal(\'MCA\')" class="text-customOrange font-bold underline">Check Eligibility &rarr;</button>', false);
         } else if (topic.includes('Grant')) {
-          appendChatMsg('Students can avail up to <strong>30% Student Grant*</strong> based on eligibility &amp; upfront fee options. <a href="#counselling-cta" onclick="toggleChatWidget(false)" class="text-customOrange font-bold underline">Check Your Grant &rarr;</a>', false);
+          appendChatMsg('Students can avail up to <strong>30% Student Grant*</strong> based on eligibility &amp; upfront fee options. <button type="button" onclick="toggleChatWidget(false);openApplyModal()" class="text-customOrange font-bold underline">Check Your Grant &rarr;</button>', false);
         } else {
           appendChatMsg('Connect directly with our advisor on <a href="https://wa.me/919315594429" target="_blank" rel="noopener" class="text-[#25D366] font-bold underline">WhatsApp</a> or call <strong>+91 93155 94429</strong>.', false);
         }
