@@ -172,7 +172,7 @@
         </button>
       </div>
 
-      <!-- Persistent Form on Top-Right of Every Slide (Overlays Banner on Desktop, Stacks Cleanly on Mobile) -->
+<!-- Persistent Form on Top-Right of Every Slide (Overlays Banner on Desktop, Stacks Cleanly on Mobile) -->
       <div class="lg:absolute lg:top-4 xl:top-6 lg:right-14 z-20 px-4 py-5 lg:p-0 bg-[#1a1d24] lg:bg-transparent">
         <div class="w-full max-w-[350px] mx-auto lg:mx-0 bg-white/95 backdrop-blur-md text-gray-900 rounded-2xl p-4 sm:p-5 shadow-2xl border-t-4 border-customOrange">
           <div class="flex items-center justify-between mb-1">
@@ -205,10 +205,79 @@
             <button type="submit" class="w-full bg-customOrange hover:bg-customHoverOrange text-white font-extrabold py-2.5 rounded-lg text-xs sm:text-sm shadow-md transition">
               Apply Now &rarr;
             </button>
+            <p class="sheet-form-status text-xs font-medium mt-2 hidden" aria-live="polite"></p>
           </form>
         </div>
       </div>
     </section>
+
+<script>
+  (function () {
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-dpWEp63RDE7srqK7O5jZWinsSjqgMvkIDzQF952NKxXSf8TPICfj7fXENNLGWy0f/exec";
+
+    document.querySelectorAll("form.lead-track-form").forEach((form) => {
+      let statusEl = form.querySelector(".sheet-form-status");
+      if (!statusEl) {
+        statusEl = document.createElement("p");
+        statusEl.className = "sheet-form-status text-xs font-medium mt-2 hidden";
+        statusEl.setAttribute("aria-live", "polite");
+        form.appendChild(statusEl);
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const prevBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Submitting...";
+        }
+        statusEl.className = "sheet-form-status text-xs font-medium mt-2 text-gray-600";
+        statusEl.textContent = "Saving your details...";
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const fd = new FormData(form);
+
+        const payload = new URLSearchParams({
+          fullName: String(fd.get("name") || "").trim(),
+          mobileNumber: String(fd.get("mobile") || "").trim(),
+          email: String(fd.get("email") || "").trim(),
+          program: String(fd.get("program") || "").trim(),
+          utm_source: String(fd.get("utm_source") || urlParams.get("utm_source") || "").trim(),
+          utm_medium: String(fd.get("utm_medium") || urlParams.get("utm_medium") || "").trim(),
+          utm_campaign: String(fd.get("utm_campaign") || urlParams.get("utm_campaign") || "").trim(),
+          utm_term: String(fd.get("utm_term") || urlParams.get("utm_term") || "").trim(),
+          gclid: String(fd.get("gclid") || urlParams.get("gclid") || "").trim(),
+          pageUrl: window.location.href
+        });
+
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: payload.toString()
+          });
+
+          form.reset();
+          statusEl.className = "sheet-form-status text-xs font-medium mt-2 text-green-700";
+          statusEl.textContent = "Submitted! Your details have been saved.";
+        } catch (err) {
+          statusEl.className = "sheet-form-status text-xs font-medium mt-2 text-red-700";
+          statusEl.textContent = "Could not submit right now. Please try again.";
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = prevBtnHtml;
+          }
+        }
+      }, true);
+    });
+  })();
+</script>
 
     <!-- TRUST STRIP -->
     <div class="bg-[#212529] text-white py-3 px-4 border-b border-gray-800">
