@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program Inquiry Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 24px;
+    }
+    .form-card {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .form-card h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #1d4ed8;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+    .status.success { color: #15803d; }
+    .status.error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+
+  <form id="sheetForm" class="form-card">
+    <h2>Apply / Request Callback</h2>
+
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name" />
+    </div>
+
+    <div class="field">
+      <label for="mobileNumber">Mobile Number</label>
+      <input
+        type="tel"
+        id="mobileNumber"
+        name="mobileNumber"
+        required
+        pattern="[0-9+\-\s]{7,15}"
+        placeholder="Enter mobile number"
+      />
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required placeholder="you@example.com" />
+    </div>
+
+    <div class="field">
+      <label for="program">Program</label>
+      <select id="program" name="program" required>
+        <option value="" disabled selected>Select a program</option>
+        <option value="BCA">BCA</option>
+        <option value="MCA">MCA</option>
+        <option value="BBA">BBA</option>
+        <option value="MBA">MBA</option>
+        <option value="B.Com">B.Com</option>
+      </select>
+    </div>
+
+    <button type="submit" id="submitBtn">Submit</button>
+    <div id="statusMsg" class="status" aria-live="polite"></div>
+  </form>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-dpWEp63RDE7srqK7O5jZWinsSjqgMvkIDzQF952NKxXSf8TPICfj7fXENNLGWy0f/exec";
+    const form = document.getElementById("sheetForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      statusMsg.className = "status";
+      statusMsg.textContent = "";
+
+      const payload = new URLSearchParams({
+        fullName: form.fullName.value.trim(),
+        mobileNumber: form.mobileNumber.value.trim(),
+        email: form.email.value.trim(),
+        program: form.program.value.trim(),
+        pageUrl: window.location.href
+      });
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: payload.toString()
+        });
+
+        // With mode: "no-cors", response is opaque if the network request succeeded
+        form.reset();
+        statusMsg.className = "status success";
+        statusMsg.textContent = "Submitted! Your details have been saved.";
+      } catch (error) {
+        statusMsg.className = "status error";
+        statusMsg.textContent = "Could not submit the form. Please try again.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    });
+  </script>
+
+</body>
+</html>
