@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /thank-you.html
 Sitemap: https://onlineadmissions.online/sitemap.xml
+User-agent: OAI-SearchBot
+Allow: /
+
