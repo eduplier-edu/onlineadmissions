@@ -60,6 +60,14 @@
     .chat-pulse {
       animation: pulseRing 2.2s infinite;
     }
+    @keyframes popIn {
+      0% { transform: scale(0.6); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in {
+      animation: popIn 0.5s ease-out both;
+    }
   </style>
 </head>
 <body class="bg-white text-[#212529] overflow-x-hidden antialiased">
@@ -639,7 +647,7 @@
               <button type="submit" class="w-full bg-customOrange hover:bg-customHoverOrange text-white font-extrabold py-3 rounded-lg text-sm shadow-md transition">
                 Get Free Counselling &amp; Fee Structure &rarr;
               </button>
-              <p class="text-[11px] text-center text-gray-500 pt-1">🔒 100% Free Guidance • Instant WhatsApp &amp; Call Support</p>
+              <p class="text-[11px] text-center text-gray-500 pt-1">🔒 100% Free Guidance • Instant Call Support</p>
             </form>
           </div>
         </div>
@@ -704,8 +712,45 @@
         <button type="submit" class="w-full bg-customOrange hover:bg-customHoverOrange text-white font-extrabold py-3 rounded-lg text-sm shadow-md transition">
           Submit &amp; Get Instant Callback &rarr;
         </button>
-        <p class="text-[11px] text-center text-gray-500 pt-1">🔒 100% Free Academic Guidance • Instant WhatsApp &amp; Call Support</p>
+        <p class="text-[11px] text-center text-gray-500 pt-1">🔒 100% Free Academic Guidance • Instant Call Support</p>
       </form>
+    </div>
+  </div>
+
+  <!-- THANK YOU PAGE (full-screen view, shown after any of the 3 form submissions) -->
+  <div id="thankYouPage" class="hidden fixed inset-0 z-[60] bg-gray-50 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="thankYouHeading">
+    <header class="bg-white border-b shadow-sm">
+      <div class="container mx-auto px-4 py-3 flex items-center gap-2">
+        <span class="w-10 h-10 rounded-lg bg-customOrange text-white font-black text-lg grid place-items-center">LPU</span>
+        <span class="font-extrabold text-lg">LPU <span class="text-customOrange">ONLINE</span></span>
+      </div>
+    </header>
+
+    <div class="flex items-center justify-center px-4 py-10 sm:py-14">
+      <div class="w-full max-w-lg bg-white rounded-2xl shadow-xl border-t-4 border-customOrange p-7 sm:p-9 text-center">
+        <div class="pop-in mx-auto w-16 h-16 rounded-full bg-green-100 text-green-600 flex items-center justify-center mb-5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+          </svg>
+        </div>
+        <h1 id="thankYouHeading" class="text-2xl sm:text-3xl font-extrabold mb-2">Thank You<span id="tyName"></span>!</h1>
+        <p id="tyProgramLine" class="text-gray-600 mb-1">Your details have been submitted successfully.</p>
+        <p class="text-gray-600 mb-6">Our academic advisor will call you shortly with the fee structure, scholarship details and the official brochure.</p>
+
+        <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 text-sm text-left mb-6">
+          <p class="font-bold text-customOrange mb-1">What happens next?</p>
+          <ul class="list-disc pl-5 space-y-1 text-gray-700">
+            <li>An advisor will contact you within 24 hours</li>
+            <li>You'll get program, fee &amp; eligibility guidance</li>
+            <li>Keep your 12th / graduation marksheet handy</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="tel:+918076724146" class="bg-customOrange hover:bg-customHoverOrange text-white font-bold px-5 py-3 rounded-lg text-sm transition">📞 Call +91 80767 24146</a>
+          <button type="button" onclick="hideThankYou()" class="border border-gray-300 hover:border-customOrange hover:text-customOrange font-bold px-5 py-3 rounded-lg text-sm transition">← Back to Home</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -827,7 +872,59 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeApplyModal();
+      if (e.key === 'Escape') {
+        closeApplyModal();
+        hideThankYou();
+      }
+    });
+
+    // 3b. Thank You Page Controls
+    function showThankYou(program, name) {
+      const page = document.getElementById('thankYouPage');
+      const progLine = document.getElementById('tyProgramLine');
+      const nameSpan = document.getElementById('tyName');
+
+      if (progLine) {
+        progLine.textContent = program
+          ? 'Your enquiry for Online ' + program + ' has been submitted successfully.'
+          : 'Your details have been submitted successfully.';
+      }
+      if (nameSpan) {
+        const first = String(name || '').trim().split(/\s+/)[0];
+        nameSpan.textContent = first ? ', ' + first : '';
+      }
+
+      closeApplyModal();
+      toggleChatWidget(false);
+      page.classList.remove('hidden');
+      page.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+
+      // Adds a URL hash so analytics can track the thank-you view and Back button works
+      if (location.hash !== '#thank-you') {
+        try { history.pushState({ thankYou: true }, '', '#thank-you'); } catch (e) {}
+      }
+
+      // Thank-you page view event for GTM
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'thank_you_page_view', program: program || '' });
+      } catch (e) {}
+    }
+
+    function hideThankYou() {
+      const page = document.getElementById('thankYouPage');
+      if (!page || page.classList.contains('hidden')) return;
+      page.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (location.hash === '#thank-you') {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      }
+    }
+
+    // Browser Back button closes the thank-you view
+    window.addEventListener('popstate', function () {
+      if (location.hash !== '#thank-you') hideThankYou();
     });
 
     // 4. Capture UTM & GCLID Parameters across all forms
@@ -898,10 +995,9 @@
       } catch (err) {}
     }
 
-    // 6. Lead forms: save to Google Sheet, log OpenAI conversion, then redirect to WhatsApp
+    // 6. Lead forms: save to Google Sheet, log OpenAI conversion, then show Thank You page
     (function () {
       const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx-dpWEp63RDE7srqK7O5jZWinsSjqgMvkIDzQF952NKxXSf8TPICfj7fXENNLGWy0f/exec";
-      const WA_NUMBER = "918076724146";
 
       function show(el, text, color) {
         el.className = "sheet-form-status text-xs font-medium mt-2 " + color;
@@ -952,13 +1048,6 @@
             pageUrl: window.location.href
           };
 
-          const waMsg =
-            "Hi, I'd like free counselling for LPU Online (Session 2027-2028).\n" +
-            "Name: " + data.fullName + "\n" +
-            "Mobile: " + data.mobileNumber + "\n" +
-            "Email: " + (data.email || "-") + "\n" +
-            "Program: " + data.program;
-
           // 1) Fire Google Tag Manager event
           try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "lead_form_submit", form_name: data.formName, program: data.program }); } catch (err) {}
 
@@ -980,13 +1069,15 @@
             new Promise(function (r) { setTimeout(r, 400); })
           ]);
 
-          // 4) Redirect to WhatsApp
-          show(status, "Saved! Opening WhatsApp...", "text-green-700");
+          // 4) Show Thank You page (no WhatsApp redirect)
+          show(status, "Saved!", "text-green-700");
           form.reset();
-          closeApplyModal();
-          window.location.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waMsg);
+          showThankYou(data.program, data.fullName);
 
-          setTimeout(function () { btn.disabled = false; btn.innerHTML = btnHtml; form.dataset.busy = "0"; }, 4000);
+          btn.disabled = false;
+          btn.innerHTML = btnHtml;
+          form.dataset.busy = "0";
+          status.className = "sheet-form-status text-xs font-medium mt-2 hidden";
         });
       });
     })();
