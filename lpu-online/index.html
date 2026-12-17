@@ -52,14 +52,6 @@
     .shadow-card-dark {
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(245, 130, 32, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(245, 130, 32, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(245, 130, 32, 0); }
-    }
-    .chat-pulse {
-      animation: pulseRing 2.2s infinite;
-    }
     @keyframes popIn {
       0% { transform: scale(0.6); opacity: 0; }
       70% { transform: scale(1.08); opacity: 1; }
@@ -612,7 +604,6 @@
               <a href="tel:+918076724146" class="inline-flex items-center gap-2 bg-white text-gray-900 hover:bg-gray-100 font-bold px-5 py-3 rounded-lg text-sm transition">
                 📞 Call: +91 80767 24146
               </a>
-             
             </div>
           </div>
 
@@ -665,8 +656,6 @@
           <span>© 2027–2028 Online Admissions Guidance. All rights reserved.</span>
           <div class="flex items-center gap-4">
             <button type="button" onclick="openApplyModal()" class="hover:text-white">Free Counselling</button>
-            <span>|</span>
-            <button type="button" onclick="toggleChatWidget(true)" class="hover:text-white">Live Chat</button>
           </div>
         </div>
       </div>
@@ -752,12 +741,11 @@
     </div>
   </div>
 
-  <!-- FLOATING CHAT & WHATSAPP ACTION BUTTONS -->
- <!-- WhatsApp Button -->
-      <a target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" href="https://wa.me/918076724146?text=Hi%2C%20I%20need%20free%20counselling%20for%20LPU%20Online%20Admissions%20(Session%202027-2028)." class="w-11 h-11 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-lg transition hover:scale-105">
-        <svg viewBox="0 0 448 512" class="w-6 h-6 fill-current" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-      </a>
-    </div>
+  <!-- FLOATING WHATSAPP BUTTON (live chat removed) -->
+  <div class="fixed bottom-20 right-4 sm:right-6 z-40 flex flex-col items-end gap-3">
+    <a target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" href="https://wa.me/918076724146?text=Hi%2C%20I%20need%20free%20counselling%20for%20LPU%20Online%20Admissions%20(Session%202027-2028)." class="w-11 h-11 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white flex items-center justify-center shadow-lg transition hover:scale-105">
+      <svg viewBox="0 0 448 512" class="w-6 h-6 fill-current" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </a>
   </div>
 
   <!-- FIXED BOTTOM STICKY ADMISSION BAR -->
@@ -853,7 +841,6 @@
       }
 
       closeApplyModal();
-      toggleChatWidget(false);
       page.classList.remove('hidden');
       page.scrollTop = 0;
       document.body.style.overflow = 'hidden';
@@ -1039,54 +1026,6 @@
         });
       });
     })();
-
-    // 7. Floating Chat Widget Logic
-    function toggleChatWidget(forceState) {
-      const box = document.getElementById('liveChatBox');
-      if (typeof forceState === 'boolean') {
-        box.classList.toggle('hidden', !forceState);
-      } else {
-        box.classList.toggle('hidden');
-      }
-    }
-
-    function appendChatMsg(text, isUser) {
-      const container = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = isUser
-        ? 'bg-customOrange text-white rounded-xl rounded-tr-none p-2.5 ml-auto max-w-[85%]'
-        : 'bg-white border border-gray-200 rounded-xl rounded-tl-none p-2.5 text-gray-800 max-w-[90%]';
-      div.innerHTML = text;
-      container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function quickChatReply(topic) {
-      appendChatMsg(topic, true);
-      setTimeout(() => {
-        if (topic.includes('MBA')) {
-          appendChatMsg('<strong>LPU Online MBA</strong> is a 2-year AICTE-approved degree with 12 specializations &amp; LinkedIn Learning access. <button type="button" onclick="toggleChatWidget(false);openApplyModal(\'MBA\')" class="text-customOrange font-bold underline">Request Fee &amp; Brochure &rarr;</button>', false);
-        } else if (topic.includes('MCA')) {
-          appendChatMsg('<strong>LPU Online MCA (2 Yrs) &amp; BCA (3 Yrs)</strong> offer specializations in AI/ML, Cloud, Cyber Security &amp; Data Science. <button type="button" onclick="toggleChatWidget(false);openApplyModal(\'MCA\')" class="text-customOrange font-bold underline">Check Eligibility &rarr;</button>', false);
-        } else if (topic.includes('Grant')) {
-          appendChatMsg('Students can avail up to <strong>20% Student Grant*</strong> based on eligibility &amp; upfront fee options. <button type="button" onclick="toggleChatWidget(false);openApplyModal()" class="text-customOrange font-bold underline">Check Your Grant &rarr;</button>', false);
-        } else {
-          appendChatMsg('Connect directly with our advisor on <a href="https://wa.me/918076724146" target="_blank" rel="noopener" class="text-[#25D366] font-bold underline">WhatsApp</a> or call <strong>+91 80767 24146</strong>.', false);
-        }
-      }, 300);
-    }
-
-    document.getElementById('chatInputForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const inp = document.getElementById('chatInputText');
-      const val = inp.value.trim();
-      if (!val) return;
-      inp.value = '';
-      appendChatMsg(val, true);
-      setTimeout(() => {
-        appendChatMsg('Thanks for asking! Our counsellor can share exact fee &amp; scholarship details for <strong>' + val.replace(/</g, '&lt;') + '</strong>. <a href="https://wa.me/918076724146?text=' + encodeURIComponent('Hi, I have a query about LPU Online: ' + val) + '" target="_blank" rel="noopener" class="text-customOrange font-bold underline">Continue on WhatsApp &rarr;</a>', false);
-      }, 350);
-    });
   </script>
 </body>
 </html>
