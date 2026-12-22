@@ -12,13 +12,13 @@
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font:15.5px/1.65 Poppins,Arial,sans-serif;color:var(--ink);padding-bottom:64px}
 img{max-width:100%;display:block}a{color:var(--pd)}
-.w{max-width:1140px;margin:auto;padding:0 18px}section{padding:50px 0;scroll-margin-top:68px}.tint{background:var(--soft)}
+.w{max-width:1140px;margin:auto;padding:0 18px}section{padding:50px 0;scroll-margin-top:88px}.tint{background:var(--soft)}
 h1{font-size:clamp(30px,4.6vw,50px);line-height:1.15}h2{font-size:clamp(23px,3vw,32px);line-height:1.25;text-align:center;margin-bottom:24px}h3{font-size:17px;line-height:1.35}
 .notice{font-size:12.5px;text-align:center;padding:6px 14px}
-header{position:sticky;top:0;background:#fff;box-shadow:0 2px 10px #0001;z-index:5}header .w{display:flex;align-items:center;gap:22px;min-height:66px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;margin-right:auto}.logo img{height:44px}
+header{position:sticky;top:0;background:#fff;box-shadow:0 2px 10px #0001;z-index:5}header .w{display:flex;align-items:center;gap:22px;min-height:80px}
+.logo{margin-right:auto}.logo img{height:60px}
 nav{display:flex;gap:20px}nav a{color:var(--ink);text-decoration:none;font-size:14px}
-.btn{display:inline-block;background:var(--p);color:#fff;border:0;border-radius:30px;padding:11px 24px;font:600 14px Poppins,Arial;text-decoration:none;cursor:pointer}.btn:hover{background:var(--pd)}
+.btn{display:inline-block;background:var(--p);color:#fff;border:0;border-radius:30px;padding:11px 24px;font:600 14px Poppins,Arial;text-decoration:none;cursor:pointer;white-space:nowrap}.btn:hover{background:var(--pd)}
 .two{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
 .hero{background:linear-gradient(135deg,var(--soft),#fff)}.hero b{color:var(--p)}
 form{display:grid;gap:10px;background:#fff;padding:22px;border-radius:18px;border-top:5px solid var(--p);box-shadow:0 12px 32px #fd295426}
@@ -28,16 +28,18 @@ input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:
 .rank{text-align:center;border-bottom:4px solid var(--p)}.rank strong{display:block;font-size:28px;color:var(--p)}
 .shot{width:100%;max-width:1060px;height:auto;margin:22px auto 0;border-radius:14px;border:1px solid var(--line)}
 .cap{text-align:center;font-size:13px;color:#5e6675;margin-top:12px}
-.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px}.strip img{flex:0 0 min(100%,760px);height:auto;scroll-snap-align:start;border-radius:14px}
 .red{background:var(--p);color:#fff}
 details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:0 auto 10px;max-width:820px}summary{font-weight:600;cursor:pointer}
 footer{background:#24121a;color:#e8cdd4;font-size:13px;padding:32px 0}footer a{color:#fff;margin-right:16px}
 .bar{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:12px;padding:10px;background:#fff;box-shadow:0 -3px 14px #0002;z-index:6}
 @media(max-width:860px){nav{display:none}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.logo img{height:46px}}
 </style>
 </head>
 <body>
- <a class="logo" href="#top"><img src="shoolini_logo.webp" alt="" onerror="this.remove()"></a>
+<div class="notice"><b>Independent admissions guidance page.</b> Not the official Shoolini University website. Official site: <a href="https://shooliniuniversity.com/">shooliniuniversity.com</a></div>
+<header><div class="w">
+ <a class="logo" href="#top"><img src="shoolini_logo.webp" alt="Shoolini University Online"></a>
  <nav><a href="#courses">Programme</a><a href="#ranking">Approvals</a><a href="#about">About Us</a><a href="#why">Why Us</a><a href="#faq">FAQs</a></nav>
  <a class="btn" href="#enquire">Apply Now</a>
 </div></header>
@@ -45,7 +47,7 @@ footer{background:#24121a;color:#e8cdd4;font-size:13px;padding:32px 0}footer a{c
 <main id="top">
 <section class="hero"><div class="w two">
  <div><p><b>#ThinkSuccessWithShoolini</b></p><h1>Shoolini University Online Degree Programs</h1><p style="margin:12px 0">Learn with purpose. Grow with confidence.</p><p><b>MBA | MCA | MA | B.Com | BBA | BCA</b></p><br><a class="btn" href="#enquire">Download Brochure</a></div>
- <form id="enquire" action="YOUR_FORM_ENDPOINT" method="post" style="scroll-margin-top:80px">
+ <form id="enquire" action="YOUR_FORM_ENDPOINT" method="post" style="scroll-margin-top:90px">
   <h3>Get free one-to-one guidance</h3>
   <input name="name" placeholder="Full name" aria-label="Full name" required autocomplete="name">
   <input name="phone" type="tel" placeholder="Mobile number" aria-label="Mobile number" pattern="[0-9+ ]{10,15}" required autocomplete="tel">
@@ -77,13 +79,11 @@ footer{background:#24121a;color:#e8cdd4;font-size:13px;padding:32px 0}footer a{c
 <p class="cap">Eligibility: UG programs need 10+2; PG programs need a bachelor’s degree. Minimum marks and fees vary by program, so ask for the current fee sheet.</p></div></section>
 
 <section id="about"><div class="w"><h2>About Shoolini University</h2>
- <p class="cap" style="margin:0 0 18px">A research-focused private university in Solan, Himachal Pradesh.</p>
- <div class="strip">
-  <img src="Shoolini University_ Research Drives Innovation.png" alt="Summit Research Program" width="1225" height="460">
- </div>
- <img class="shot" src="1737443122-Shoolini-Convocation-2025.jpeg" alt="Shoolini University at a glance" width="1222" height="320" loading="lazy">
- <img class="shot" src="Shoolini University Global Research Banner.png " alt="Semester abroad and Summit Research Program" width="1070" height="482" loading="lazy">
- <img class="shot" src="Shoolini Research and Lit Fest Highlights.png" alt="Research highlights and Lit Fest" width="1179" height="539" loading="lazy">
+ <p class="cap">A research-focused private university in Solan, Himachal Pradesh.</p>
+ <img class="shot" src="Shoolini%20University_%20Research%20Drives%20Innovation.png" alt="Research drives innovation at Shoolini University" width="1225" height="460" loading="lazy">
+ <img class="shot" src="1737443122-Shoolini-Convocation-2025.jpeg" alt="Shoolini University convocation" width="1222" height="320" loading="lazy">
+ <img class="shot" src="Shoolini%20University%20Global%20Research%20Banner.png" alt="Shoolini University global research" width="1070" height="482" loading="lazy">
+ <img class="shot" src="Shoolini%20Research%20and%20Lit%20Fest%20Highlights.png" alt="Research highlights and Lit Fest" width="1179" height="539" loading="lazy">
 </div></section>
 
 <section id="why" class="tint"><div class="w"><h2>Why Choose Shoolini Online</h2><div class="grid">
@@ -93,7 +93,7 @@ footer{background:#24121a;color:#e8cdd4;font-size:13px;padding:32px 0}footer a{c
 </div></div></section>
 
 <section><div class="w"><h2>Think Placement</h2>
- <img class="shot" src="Job placement.jpeg" alt="Job roles and recruiters listed by the university" width="1086" height="506" loading="lazy">
+ <img class="shot" src="Job%20placement.jpeg" alt="Job roles and recruiters listed by the university" width="1086" height="506" loading="lazy">
  <p class="cap">Career support does not guarantee a job or salary. Ask what applies to online learners.</p>
 </div></section>
 
