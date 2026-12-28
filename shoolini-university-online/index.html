@@ -17,11 +17,12 @@ h1{font-size:clamp(30px,4.6vw,50px);line-height:1.15}h2{font-size:clamp(23px,3vw
 header{position:sticky;top:0;background:#fff;box-shadow:0 2px 10px #0001;z-index:5}header .w{display:flex;align-items:center;gap:22px;min-height:80px}
 .logo{margin-right:auto}.logo img{height:60px}
 nav{display:flex;gap:20px}nav a{color:var(--ink);text-decoration:none;font-size:14px}
-.btn{display:inline-block;background:var(--p);color:#fff;border:0;border-radius:30px;padding:11px 24px;font:600 14px Poppins,Arial;text-decoration:none;cursor:pointer;white-space:nowrap}.btn:hover{background:var(--pd)}
+.btn{display:inline-block;background:var(--p);color:#fff;border:0;border-radius:30px;padding:11px 24px;font:600 14px Poppins,Arial;text-decoration:none;cursor:pointer;white-space:nowrap}.btn:hover{background:var(--pd)}.btn:disabled{opacity:.6;cursor:wait}
 .two{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
 .hero{background:linear-gradient(135deg,var(--soft),#fff)}.hero b{color:var(--p)}
 form{display:grid;gap:10px;background:#fff;padding:22px;border-radius:18px;border-top:5px solid var(--p);box-shadow:0 12px 32px #fd295426}
 input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+#form-status{font-weight:600;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
 .rank{text-align:center;border-bottom:4px solid var(--p)}.rank strong{display:block;font-size:28px;color:var(--p)}
@@ -45,13 +46,15 @@ footer{background:#24121a;color:#e8cdd4;font-size:13px;padding:32px 0}footer a{c
 <main id="top">
 <section class="hero"><div class="w two">
  <div><p><b>#ThinkSuccessWithShoolini</b></p><h1>Shoolini University Online Degree Programs</h1><p style="margin:12px 0">Learn with purpose. Grow with confidence.</p><p><b>MBA | MCA | MA | B.Com | BBA | BCA</b></p><p style="display:inline-block;background:var(--p);color:#fff;border-radius:10px;padding:10px 18px;margin:16px 0 4px;font-size:19px;font-weight:700">🎓 Scholarship up to 30%*</p><p style="font-size:12px">*Eligibility, terms and conditions apply.</p><br><a class="btn" href="#enquire">Download Brochure</a></div>
- <form id="enquire" action="YOUR_FORM_ENDPOINT" method="post" style="scroll-margin-top:90px">
+ <form id="enquire" action="PASTE_YOUR_WEB_APP_URL" method="post" style="scroll-margin-top:90px">
+  <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
   <h3>Get free one-to-one guidance</h3>
   <input name="name" placeholder="Full name" aria-label="Full name" required autocomplete="name">
   <input name="phone" type="tel" placeholder="Mobile number" aria-label="Mobile number" pattern="[0-9+ ]{10,15}" required autocomplete="tel">
   <input name="email" type="email" placeholder="Email" aria-label="Email" required autocomplete="email">
   <select name="program" aria-label="Program" required><option value="">Select program</option><option>Online MBA</option><option>Online MCA</option><option>Online MA</option><option>Online B.Com (Hons)</option><option>Online BBA</option><option>Online BCA</option></select>
-  <button class="btn">Get Call Back</button>
+  <button class="btn" type="submit">Get Call Back</button>
+  <p id="form-status" role="status"></p>
   <small>By submitting, you agree to be contacted by our counsellors. We never sell your details.</small>
  </form>
 </div></section>
@@ -116,5 +119,26 @@ footer{background:#24121a;color:#e8cdd4;font-size:13px;padding:32px 0}footer a{c
 <a href="https://shooliniuniversity.com/">Official website</a><a href="https://deb.ugc.ac.in/">Verify UGC-DEB status</a><a href="/privacy-policy">Privacy Policy</a><a href="/contact">Contact</a><p>© 2026 Online Admissions</p></div></footer>
 
 <div class="bar"><a class="btn" href="#enquire">Enquire Now</a><a class="btn" style="background:#128c4b" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20know%20about%20Shoolini%20University%20Online.">WhatsApp</a></div>
+
+<script>
+const form = document.getElementById('enquire');
+const note = document.getElementById('form-status');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = form.querySelector('button');
+  button.disabled = true;
+  note.textContent = 'Sending...';
+  try {
+    const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+    const data = await res.json();
+    if (!data.success) throw new Error('Not saved');
+    form.reset();
+    note.textContent = 'Thank you! We will call you soon.';
+  } catch (err) {
+    note.textContent = 'Could not send. Please try again.';
+  }
+  button.disabled = false;
+});
+</script>
 </body>
 </html>
