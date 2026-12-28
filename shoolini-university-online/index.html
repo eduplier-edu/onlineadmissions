@@ -714,15 +714,16 @@ form.addEventListener('submit', async function(e) {
 
     const data = await response.json();
 
-    if (!data || data.success !== true) {
-      throw new Error('Lead submission was not confirmed.');
-    }
+   if (data.success) {
+  if (typeof window.oaiq === "function") {
+    oaiq("measure", "lead_created", {
+      type: "customer_action"
+    });
+  }
 
-    /*
-      IMPORTANT:
-      Fire conversion events ONLY after the server confirms
-      that the lead has been saved successfully.
-    */
+  form.reset();
+  // Keep your existing success message here
+}
 
     // GA4 lead event
     if (typeof gtag === 'function') {
