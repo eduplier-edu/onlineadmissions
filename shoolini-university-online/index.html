@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,17 +36,14 @@
 <meta property="og:url" content="https://onlineadmissions.online/shoolini-university-online/">
 <meta property="og:image" content="https://onlineadmissions.online/shoolini-university-online/images/slide-1.jpg">
 
-<!-- GA4: REPLACE G-XXXXXXXXXX WITH YOUR ACTUAL GA4 MEASUREMENT ID -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<!-- GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GHNDZGEBRD"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-GHNDZGEBRD');
 </script>
-
-<!-- Google Tag Manager / ChatGPT Ads tracking can be configured through GTM.
-     Add your actual GTM container only if you use Google Tag Manager. -->
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
@@ -694,7 +690,6 @@ const note = document.getElementById('form-status');
 const submitButton = document.getElementById('submit-btn');
 
 form.addEventListener('submit', async function(e) {
-
   e.preventDefault();
 
   if (!form.reportValidity()) {
@@ -705,66 +700,53 @@ form.addEventListener('submit', async function(e) {
   submitButton.textContent = 'Submitting...';
   note.textContent = 'Please wait while we submit your enquiry.';
 
+  const selectedProgram = form.elements.program.value;
+  const payload = new URLSearchParams(new FormData(form));
+
   try {
-
-    const response = await fetch(form.action, {
+    await fetch(form.action, {
       method: 'POST',
-      body: new URLSearchParams(new FormData(form))
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+      },
+      body: payload.toString()
     });
 
-    const data = await response.json();
+    if (typeof window.oaiq === 'function') {
+      oaiq('measure', 'lead_created', {
+        type: 'customer_action'
+      });
+    }
 
-   if (data.success) {
-  if (typeof window.oaiq === "function") {
-    oaiq("measure", "lead_created", {
-      type: "customer_action"
-    });
-  }
-
-  form.reset();
-  // Keep your existing success message here
-}
-
-    // GA4 lead event
     if (typeof gtag === 'function') {
       gtag('event', 'generate_lead', {
         event_category: 'form',
         event_label: 'Shoolini University Online Enquiry',
-        program: form.elements.program.value
+        program: selectedProgram
       });
     }
 
-    // Google Tag Manager / dataLayer event
     window.dataLayer = window.dataLayer || [];
-
     window.dataLayer.push({
       event: 'lead_created',
       form_name: 'Shoolini University Online Enquiry',
-      program: form.elements.program.value
+      program: selectedProgram
     });
 
     form.reset();
-
     note.textContent =
       'Thank you! Your enquiry has been submitted successfully. Our counsellor will contact you soon.';
-
   } catch (error) {
-
     console.error('Form submission error:', error);
-
     note.textContent =
       'We could not confirm your submission. Please try again or contact us on WhatsApp.';
-
   } finally {
-
     submitButton.disabled = false;
     submitButton.textContent = 'Get Free Counselling';
-
   }
-
 });
 </script>
 
 </body>
 </html>
-```
