@@ -13,7 +13,7 @@ window.SITE = {
   // Leads: paste your Google Apps Script Web App URL here (the one that
   // writes into your Google Sheet). If left empty, the form opens WhatsApp
   // with the lead's details pre-filled so nothing is lost.
-  formEndpoint: "",
+  formEndpoint: "https://script.google.com/macros/s/AKfycbxUfKyhezpDCzvX3c3jJr1hjRtWPVNEBjLSLKfiD7Qm4QCDTh12klLLKeaKBSGy2TTT/exec",
 
   // Tracking: paste your IDs. Leave empty to disable.
   metaPixelId: "",          // e.g. "123456789012345"
