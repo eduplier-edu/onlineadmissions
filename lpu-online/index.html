@@ -137,8 +137,24 @@ are managed by Lovely Professional University through its official channels.
 
 <script>
 const $=s=>document.querySelector(s), fill=(id,a,f)=>$(id).innerHTML=a.map(f).join('');
-const P=[['MBA','pg','Master of Business Administration','2 Years | 12 Specializations','MBA.webp'],['MCA','pg','Master of Computer Applications','2 Years | 5 Specializations','MCA.webp'],['MSc Data Science','pg','M.Sc Data Science','2 Years | 84 Credits','msc-datascience.webp'],['M.Com','pg','Master of Commerce','2 Years | 84 Credits','mcom.webp'],['BBA','ug','Bachelor of Business Administration','3 Years | 132 Credits','BBA.webp'],['BCA','ug','Bachelor of Computer Applications','3 Years | 124 Credits','https://www.lpuonline.com/programs/BCA.webp'],['BA','ug','Bachelor of Arts','3 Years | 124 Credits','BA.webp'],['DBA','dip','Diploma in Business Administration','1 Year | 40 Credits','DBA.webp'],['DCA','dip','Diploma in Computer Applications','1 Year | 40 Credits','DCA.webp']];
-function show(f){fill('#cards',P.filter(p=>!f||p[1]==f),p=>`<div class="card"><img src="${p[4]}" alt="Online ${p[0]}"><div><b>Online ${p[0]}</b><span>${p[2]}</span><small>🗓 ${p[3]}</small><button class="btn" onclick="openModal('${p[0]}')">Check Eligibility</button></div></div>`)}
+const P=[
+['MBA','pg','Master of Business Administration','2 Years | 12 Specializations','MBA.webp'],
+['MCA','pg','Master of Computer Applications','2 Years | 5 Specializations','MCA.webp'],
+['MSc Data Science','pg','M.Sc Data Science','2 Years | 84 Credits','msc-datascience.webp'],
+['M.Com','pg','Master of Commerce','2 Years | 84 Credits','mcom.webp'],
+['MSc Mathematics','pg','M.Sc Mathematics','2 Years','msc-datascience.webp'],
+['MSc Economics','pg','M.Sc Economics','2 Years','mcom.webp'],
+['MA English','pg','Master of Arts in English','2 Years','BA.webp'],
+['MA History','pg','Master of Arts in History','2 Years','BA.webp'],
+['MA Sociology','pg','Master of Arts in Sociology','2 Years','BA.webp'],
+['MA Political Science','pg','Master of Arts in Political Science','2 Years','BA.webp'],
+['BBA','ug','Bachelor of Business Administration','3 Years | 132 Credits','BBA.webp'],
+['BCA','ug','Bachelor of Computer Applications','3 Years | 124 Credits','https://www.lpuonline.com/programs/BCA.webp'],
+['BA','ug','Bachelor of Arts','3 Years | 124 Credits','BA.webp'],
+['DBA','dip','Diploma in Business Administration','1 Year | 40 Credits','DBA.webp'],
+['DCA','dip','Diploma in Computer Applications','1 Year | 40 Credits','DCA.webp']];
+document.querySelector('.band .grid div:nth-child(3) b').textContent=P.length;
+  function show(f){fill('#cards',P.filter(p=>!f||p[1]==f),p=>`<div class="card"><img src="${p[4]}" alt="Online ${p[0]}"><div><b>Online ${p[0]}</b><span>${p[2]}</span><small>🗓 ${p[3]}</small><button class="btn" onclick="openModal('${p[0]}')">Check Eligibility</button></div></div>`)}
 show('');
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelector('.tabs .on').classList.remove('on');b.classList.add('on');show(b.dataset.f)});
 fill('#ranks',[['WURI','LPU ranked 4th in India in WURI Rankings 2026.'],['NIRF','LPU has excelled in the NIRF Rankings 2025 of the Ministry of Education.'],['THE World','LPU ranked 4th among Indian universities in THE World University Rankings 2027.'],['THE Impact','LPU ranks 2nd in India in THE Impact Rankings 2025, global band 101–200.']],r=>`<div class="box"><h3 style="color:var(--o)">${r[0]}</h3><p>${r[1]}</p></div>`);
