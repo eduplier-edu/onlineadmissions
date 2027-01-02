@@ -108,9 +108,7 @@ details{background:#fff;border:1px solid #e6e8ec;border-radius:8px;padding:14px 
         Email: <a href="mailto:info@eduplier.com">info@eduplier.com</a>
       </div>
     </div>
-    <p>
-      <strong>Disclaimer:</strong> This website is an independent admission guidance and information platform and is not the official website of Lovely Professional University (LPU). We do not claim to be an authorized partner or representative of the university. All admissions, academic delivery, fee payments, examinations, and degree issuance are handled solely by Lovely Professional University through its official website and channels.
-    </p>
+  
     <div class="f-links">
       <a href="https://onlineadmissions.online/lpu-online/about-us.html">About Us</a>
       <a href="/privacy-policy.html">Privacy Policy</a>
@@ -184,5 +182,24 @@ async function send(e,formName){e.preventDefault();const form=e.target,btn=form.
  $('#tyTitle').textContent='Thank You, '+d.fullName.split(/\s+/)[0]+'!';$('#tyText').textContent='Your enquiry for Online '+d.program+' has been submitted.';
  $('#thanks').classList.add('show');history.pushState(null,'','#thank-you');dataLayer.push({event:'thank_you_page_view',program:d.program})}
 </script>
+  <!-- Eduplier footer: paste just before </body>, and remove the old disclaimer -->
+<style>
+  .ep-footer{font-family:"Times New Roman",Times,serif;text-align:center}
+  .ep-footer *{box-sizing:border-box;margin:0;padding:0}
+  .ep-bar{background:#fd7d02;color:#0f2f86;font-size:16px;line-height:1.5;padding:14px 20px}
+  .ep-brand{background:#fff;border-top:4px solid #fd7d02;padding:32px 20px 24px}
+  .ep-logo{display:block;width:min(360px,80%);height:auto;margin:0 auto!important}
+  .ep-copy{margin-top:16px!important;color:#0f2f86;font-size:16px;font-weight:bold}
+</style>
+
+<footer class="ep-footer">
+  <div class="ep-brand">
+    <img class="ep-logo" src="eduplier-logo.jpg" alt="Eduplier, Empowering Education Choices">
+    <p class="ep-copy">© 2027 Eduplier | All Rights Reserved</p>
+  </div>
+  <div class="ep-bar">
+    <strong>Disclaimer:</strong> This website is an independent admission guidance and information platform and is not the official website of Lovely Professional University (LPU). We do not claim to be an authorized partner or representative of the university. All admissions, academic delivery, fee payments, examinations, and degree issuance are handled solely by Lovely Professional University through its official website and channels.
+  </div>
+</footer>
 </body>
 </html>
